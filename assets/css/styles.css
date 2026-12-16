@@ -372,6 +372,7 @@ em { font-style: italic; }
 
 /* ---------- Name highlight (marker stroke behind the name) ---------- */
 .name-hl {
+  font-weight: 700;
   padding: 0 .18em;
   margin: 0 -.18em;
   background: linear-gradient(176deg, transparent 0 48%, var(--name-hl) 50% 88%, transparent 90%);

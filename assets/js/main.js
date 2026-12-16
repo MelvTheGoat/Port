@@ -147,3 +147,82 @@
     });
   }, { threshold: 0 }).observe(swash);
 })();
+
+/* ---------- Project plates: draw each one in, as if by hand, when it scrolls into view ---------- */
+(function () {
+  'use strict';
+  var plates = document.querySelectorAll('.thumb-plate svg');
+  if (!plates.length || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var SPREAD = 1100;   // ms over which strokes start, in drawing order
+  var STROKE = 520;    // ms for one stroke to draw
+  var FADE = 340;      // ms for fills and labels to ink in
+  var EASE = 'cubic-bezier(.45,.05,.35,1)';
+
+  function has(el, attr) { var v = el.getAttribute(attr); return v && v !== 'none'; }
+
+  function prepare(svg) {
+    var all = svg.querySelectorAll('path, line, rect, circle, ellipse, polyline, polygon, text');
+    var ink = [];
+    var bg = 0;
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.closest('defs')) continue;
+      // The first three rects are the paper, the grid and the grain: they stay put.
+      if (bg < 3 && el.tagName === 'rect' && el.parentNode === svg) { bg++; continue; }
+      var stroked = has(el, 'stroke') && !has(el, 'stroke-dasharray') && el.tagName !== 'text';
+      var filled = el.tagName === 'text' || has(el, 'fill') || !el.hasAttribute('fill');
+      if (el.getAttribute('fill') === 'none') filled = false;
+      var item = { el: el, draw: false, len: 0 };
+      if (stroked && !filled && el.getTotalLength) {
+        try { item.len = el.getTotalLength(); } catch (e) { item.len = 0; }
+        if (item.len > 0) {
+          item.draw = true;
+          el.style.strokeDasharray = item.len + ' ' + item.len;
+          el.style.strokeDashoffset = item.len;
+        }
+      }
+      if (!item.draw) el.style.opacity = 0;
+      ink.push(item);
+    }
+    return ink;
+  }
+
+  function draw(ink) {
+    var n = ink.length;
+    ink.forEach(function (item, i) {
+      var el = item.el;
+      var delay = n > 1 ? Math.round((i / (n - 1)) * SPREAD) : 0;
+      var anim;
+      if (item.draw) {
+        anim = el.animate(
+          [{ strokeDashoffset: item.len }, { strokeDashoffset: 0 }],
+          { duration: Math.max(260, Math.min(STROKE + 300, item.len * 1.1)), delay: delay, easing: EASE, fill: 'forwards' }
+        );
+      } else {
+        anim = el.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          { duration: FADE, delay: delay + 120, easing: 'ease-out', fill: 'forwards' }
+        );
+      }
+      anim.onfinish = function () {
+        el.style.strokeDasharray = el.style.strokeDashoffset = el.style.opacity = '';
+        anim.cancel();
+      };
+    });
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      draw(e.target.__ink);
+    });
+  }, { threshold: 0.35 });
+
+  plates.forEach(function (svg) {
+    svg.__ink = prepare(svg);
+    io.observe(svg);
+  });
+})();
