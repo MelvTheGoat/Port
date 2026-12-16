@@ -97,7 +97,7 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px 6% 0px', threshold: 0 });
     reveals.forEach(function (r) { io.observe(r); });
   }
 
@@ -219,7 +219,7 @@
       io.unobserve(e.target);
       draw(e.target.__ink);
     });
-  }, { threshold: 0.35 });
+  }, { rootMargin: '0px 0px -4% 0px', threshold: 0 });
 
   plates.forEach(function (svg) {
     svg.__ink = prepare(svg);
