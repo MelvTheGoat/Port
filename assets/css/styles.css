@@ -19,6 +19,7 @@
   --surface: var(--white);
   --surface-2: var(--paper);
   --red-text: var(--tomato-ink);
+  --name-hl: rgba(156, 175, 136, .55);   /* sage marker */
 
   --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -46,6 +47,7 @@
   --surface: #1A2118;
   --surface-2: #222B20;
   --red-text: #F2735F;
+  --name-hl: rgba(232, 65, 44, .42);    /* tomato marker */
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
@@ -63,6 +65,7 @@
     --surface: #1A2118;
     --surface-2: #222B20;
     --red-text: #F2735F;
+  --name-hl: rgba(232, 65, 44, .42);    /* tomato marker */
 }
 }
 
@@ -152,7 +155,8 @@ em { font-style: italic; }
 .swash { position: relative; display: inline-block; }
 .swash svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 100%; height: 18px; overflow: visible; }
 .swash path { fill: none; stroke: var(--tomato); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 0; }
-.js .swash path { animation: draw 1.1s .5s var(--ease) both; }
+.js .swash path { stroke-dashoffset: 420; }
+.js .swash.on path { stroke-dashoffset: 0; animation: draw 1.1s .35s var(--ease) both; }
 @keyframes draw { from { stroke-dashoffset: 420; } }
 .lede { max-width: 480px; font-size: 18px; line-height: 1.55; }
 .lede strong { font-weight: 600; }
@@ -322,6 +326,7 @@ em { font-style: italic; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
+  .js .swash path { stroke-dashoffset: 0; }
 }
 
 /* Highlight a card when its point in the hero plot is clicked */
@@ -364,3 +369,12 @@ em { font-style: italic; }
 :root[data-theme="dark"] .theme-toggle .sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .moon { display: block; }
 .nav-end { gap: 12px; }
+
+/* ---------- Name highlight (marker stroke behind the name) ---------- */
+.name-hl {
+  padding: 0 .18em;
+  margin: 0 -.18em;
+  background: linear-gradient(176deg, transparent 0 48%, var(--name-hl) 50% 88%, transparent 90%);
+  border-radius: .2em .5em .3em .6em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}

@@ -133,3 +133,17 @@
     apply(e.matches ? 'dark' : 'light');
   });
 })();
+
+/* ---------- Redraw the hero underline each time it comes back into view ---------- */
+(function () {
+  'use strict';
+  var swash = document.getElementById('swash');
+  if (!swash) return;
+  if (!('IntersectionObserver' in window)) { swash.classList.add('on'); return; }
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) swash.classList.add('on');
+      else swash.classList.remove('on');
+    });
+  }, { threshold: 0 }).observe(swash);
+})();
