@@ -104,3 +104,32 @@
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();
+
+/* ---------- Light / dark theme toggle ---------- */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function apply(t) {
+    root.setAttribute('data-theme', t);
+    var dark = t === 'dark';
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(dark));
+      btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    if (meta) meta.setAttribute('content', dark ? '#121811' : '#9CAF88');
+  }
+  apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  if (btn) btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    apply(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+  // Follow the system setting until the visitor picks one.
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  if (mq.addEventListener) mq.addEventListener('change', function (e) {
+    try { if (localStorage.getItem('theme')) return; } catch (err) {}
+    apply(e.matches ? 'dark' : 'light');
+  });
+})();
