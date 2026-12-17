@@ -36,10 +36,10 @@
   }
 
   var projects = [
-    { id: 'project-fraud', label: 'fraud_gru', name: 'Fraud detection project', x: 345, y: 160, ly: 136 },
-    { id: 'project-credit', label: 'credit_risk', name: 'Credit risk project', x: 440, y: 182, ly: 158 },
-    { id: 'project-taxi', label: 'taxi_forecast', name: 'Taxi demand forecasting project', x: 350, y: 238, ly: 266 },
-    { id: 'project-rag', label: 'compliance_rag', name: 'Compliance assistant project', x: 470, y: 252, ly: 280 }
+    { id: 'project-fraud', label: 'Fraud detection', name: 'Fraud detection project', x: 345, y: 160, ly: 136 },
+    { id: 'project-credit', label: 'Credit risk', name: 'Credit risk project', x: 440, y: 182, ly: 158 },
+    { id: 'project-taxi', label: 'Taxi demand', name: 'Taxi demand forecasting project', x: 350, y: 238, ly: 266 },
+    { id: 'project-rag', label: 'Compliance RAG', name: 'Compliance assistant project', x: 470, y: 252, ly: 280 }
   ];
   var projLayer = document.getElementById('projects');
   if (projLayer) {

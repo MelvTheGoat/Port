@@ -7,7 +7,7 @@ A single static page: plain HTML, CSS and JavaScript, no build step and no depen
 ## What's on the page
 
 - **Hero** with an interactive card comparing the fraud model before and after adversarial drift
-- **Selected work**: four projects, each with a hand-drawn specimen plate, key results and links
+- **Selected work**: four projects, each with a hand-drawn illustration, key results and links
 - **Approach**, **Journey** and **Toolkit**
 - **Contact**, closing with a favourite quote
 
@@ -31,7 +31,7 @@ The site goes live at `https://<username>.github.io/<repository>/` within a minu
 ## Structure
 
 ```
-index.html                     page content and project plates (inline SVG)
+index.html                     page content and project illustrations (inline SVG)
 assets/css/styles.css          layout, colours and type
 assets/js/main.js              embedding plot, drift toggle, scroll reveals
 assets/files/                  CV (PDF)

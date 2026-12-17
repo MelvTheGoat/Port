@@ -182,9 +182,6 @@ em { font-style: italic; }
 .proj:hover .ring, .proj:focus .ring { opacity: 1; stroke-width: 2.5; }
 .proj:focus { outline: none; }
 .proj:focus-visible .ring { stroke: var(--paper); opacity: 1; stroke-width: 2.5; }
-.fig-cap, .fig-axis { position: absolute; top: 22px; margin: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--sage-pale); }
-.fig-cap { left: 24px; right: 130px; }
-.fig-axis { right: 24px; text-transform: none; letter-spacing: 0; }
 
 .drift-card {
   position: absolute; left: 22px; bottom: 22px; width: 340px; max-width: calc(100% - 44px);
@@ -334,11 +331,10 @@ em { font-style: italic; }
 @keyframes flash { 0%, 40% { box-shadow: 0 0 0 3px var(--tomato); } 100% { box-shadow: 0 0 0 3px transparent; } }
 .card { scroll-margin-top: 24px; }
 
-/* Field-guide specimen plates in the project cards */
+/* Hand-drawn illustrations in the project cards */
 .thumb-plate { background: var(--paper); border-radius: 10px; }
 .thumb-plate svg { width: 100%; height: 100%; }
 .thumb-plate .badge { z-index: 1; top: 30px; left: auto; right: 30px; }
-.latin { font: italic 17px/1.2 var(--serif); color: var(--muted); margin-top: -6px; }
 
 /* Hero contact links: Email | GitHub | LinkedIn, each with a hand-drawn red underline */
 .hero-links { display: flex; flex-wrap: nowrap; align-items: center; gap: 0 14px; white-space: nowrap; font-size: clamp(16px, 1.45vw, 20px); font-weight: 600; line-height: 1; }
