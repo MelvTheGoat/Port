@@ -93,12 +93,31 @@
   if (reduceMotion.matches || !('IntersectionObserver' in window)) {
     reveals.forEach(function (r) { r.classList.add('in'); });
   } else {
+    // Items that come into view together rise in one after another.
+    // Once an item has arrived, drop the reveal classes so its own hover transitions apply again.
     var io = new IntersectionObserver(function (entries) {
+      var step = 0;
       entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        if (!e.isIntersecting) return;
+        var node = e.target, delay = Math.min(step++ * 90, 360);
+        io.unobserve(node);
+        node.style.setProperty('--reveal-delay', delay + 'ms');
+        node.classList.add('in');
+        setTimeout(function () {
+          node.classList.remove('reveal', 'in');
+          node.style.removeProperty('--reveal-delay');
+        }, delay + 700);
       });
     }, { rootMargin: '0px 0px 6% 0px', threshold: 0 });
     reveals.forEach(function (r) { io.observe(r); });
+  }
+
+  /* ---------- Sticky nav: float it over the page once scrolling starts ---------- */
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    var onScroll = function () { nav.classList.toggle('is-stuck', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
   var year = document.getElementById('year');
